@@ -1,8 +1,8 @@
 {
   "version": 6,
   "repo": "forge-sutra",
-  "scanned_at": "2026-06-11T14:18:56.691Z",
-  "commit": "96916ad",
+  "scanned_at": "2026-06-16T09:30:10.750Z",
+  "commit": "d6826f2",
   "nodes": [
     {
       "id": "external-hosts#EXTERNAL api.telegram.org",
@@ -966,7 +966,7 @@
       "type": "function",
       "name": "appModulePath",
       "file": "src/extractors/python-frappe.ts",
-      "line": 106,
+      "line": 118,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -977,7 +977,7 @@
       "type": "function",
       "name": "buildReExportMap",
       "file": "src/extractors/python-frappe.ts",
-      "line": 148,
+      "line": 192,
       "data_shape": "Array<{ appModPath: string; source: string }>",
       "feature": "src",
       "language": "ts",
@@ -988,18 +988,18 @@
       "type": "function",
       "name": "collectPyFiles",
       "file": "src/extractors/python-frappe.ts",
-      "line": 52,
+      "line": 71,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
       "provenance": "ast-exact"
     },
     {
-      "id": "src/extractors/python-frappe.ts#dottedToFileFn",
+      "id": "src/extractors/python-frappe.ts#dottedToFileCandidates",
       "type": "function",
-      "name": "dottedToFileFn",
+      "name": "dottedToFileCandidates",
       "file": "src/extractors/python-frappe.ts",
-      "line": 115,
+      "line": 155,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -1010,7 +1010,7 @@
       "type": "function",
       "name": "emitCallSiteEdges",
       "file": "src/extractors/python-frappe.ts",
-      "line": 213,
+      "line": 257,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -1021,7 +1021,7 @@
       "type": "function",
       "name": "extractBodyEdgesForFile",
       "file": "src/extractors/python-frappe.ts",
-      "line": 300,
+      "line": 344,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -1032,7 +1032,7 @@
       "type": "function",
       "name": "featureFor",
       "file": "src/extractors/python-frappe.ts",
-      "line": 42,
+      "line": 44,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -1043,7 +1043,7 @@
       "type": "function",
       "name": "getPyParser",
       "file": "src/extractors/python-frappe.ts",
-      "line": 129,
+      "line": 173,
       "data_shape": null,
       "feature": "src",
       "language": "ts",
@@ -1054,7 +1054,7 @@
       "type": "function",
       "name": "isFrappeRepo",
       "file": "src/extractors/python-frappe.ts",
-      "line": 76,
+      "line": 95,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -1065,7 +1065,7 @@
       "type": "function",
       "name": "modulePathFromRel",
       "file": "src/extractors/python-frappe.ts",
-      "line": 90,
+      "line": 109,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -1076,7 +1076,7 @@
       "type": "function",
       "name": "pyNode",
       "file": "src/extractors/python-frappe.ts",
-      "line": 38,
+      "line": 40,
       "data_shape": "Omit<SutraNode, \"language\">",
       "feature": "src",
       "language": "ts",
@@ -1087,7 +1087,7 @@
       "type": "function",
       "name": "qualifiedSymbol",
       "file": "src/extractors/python-frappe.ts",
-      "line": 122,
+      "line": 166,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -1098,7 +1098,7 @@
       "type": "function",
       "name": "resolveAttributeCall",
       "file": "src/extractors/python-frappe.ts",
-      "line": 193,
+      "line": 237,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -1109,7 +1109,7 @@
       "type": "function",
       "name": "resolveSimpleCall",
       "file": "src/extractors/python-frappe.ts",
-      "line": 166,
+      "line": 210,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -2231,7 +2231,7 @@
       "type": "function",
       "name": "appPrefix",
       "file": "src/util/frappe-match.ts",
-      "line": 37,
+      "line": 41,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -2242,7 +2242,7 @@
       "type": "function",
       "name": "extractFrappeCandidatesFromPath",
       "file": "src/util/frappe-match.ts",
-      "line": 15,
+      "line": 19,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -2253,7 +2253,7 @@
       "type": "function",
       "name": "frappeEndpointMatchesDeclared",
       "file": "src/util/frappe-match.ts",
-      "line": 50,
+      "line": 54,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -2264,7 +2264,7 @@
       "type": "function",
       "name": "isFrappeDottedEndpoint",
       "file": "src/util/frappe-match.ts",
-      "line": 42,
+      "line": 46,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -2275,7 +2275,7 @@
       "type": "function",
       "name": "lastSegment",
       "file": "src/util/frappe-match.ts",
-      "line": 32,
+      "line": 36,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -2286,7 +2286,7 @@
       "type": "function",
       "name": "normaliseFrappeDotted",
       "file": "src/util/frappe-match.ts",
-      "line": 10,
+      "line": 14,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -2612,6 +2612,17 @@
       "provenance": "ast-exact"
     },
     {
+      "id": "src/util/python-ast.ts#parseAppName",
+      "type": "function",
+      "name": "parseAppName",
+      "file": "src/util/python-ast.ts",
+      "line": 404,
+      "data_shape": "string",
+      "feature": "src",
+      "language": "ts",
+      "provenance": "ast-exact"
+    },
+    {
       "id": "src/util/python-ast.ts#parseClassNode",
       "type": "function",
       "name": "parseClassNode",
@@ -2649,7 +2660,7 @@
       "type": "function",
       "name": "parseHooksAssignments",
       "file": "src/util/python-ast.ts",
-      "line": 404,
+      "line": 421,
       "data_shape": "string",
       "feature": "src",
       "language": "ts",
@@ -2695,6 +2706,17 @@
       "file": "src/util/python-ast.ts",
       "line": 292,
       "data_shape": "Parser.SyntaxNode | null",
+      "feature": "src",
+      "language": "ts",
+      "provenance": "ast-exact"
+    },
+    {
+      "id": "src/util/python-ast.ts#stripPythonComments",
+      "type": "function",
+      "name": "stripPythonComments",
+      "file": "src/util/python-ast.ts",
+      "line": 410,
+      "data_shape": "string",
       "feature": "src",
       "language": "ts",
       "provenance": "ast-exact"
@@ -5571,6 +5593,17 @@
       "provenance": "ast-exact"
     },
     {
+      "id": "tests/python-frappe-init-api.test.ts",
+      "type": "test",
+      "name": "tests/python-frappe-init-api.test.ts",
+      "file": "tests/python-frappe-init-api.test.ts",
+      "line": 1,
+      "data_shape": null,
+      "feature": "tests",
+      "language": "ts",
+      "provenance": "ast-exact"
+    },
+    {
       "id": "tests/python-frappe-reexport.test.ts",
       "type": "test",
       "name": "tests/python-frappe-reexport.test.ts",
@@ -5951,7 +5984,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "inv",
       "language": "python-frappe"
     },
     {
@@ -5961,7 +5994,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py",
       "line": 6,
       "data_shape": "dict",
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -5972,7 +6005,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py",
       "line": 11,
       "data_shape": "dict",
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -5983,7 +6016,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py",
       "line": 16,
       "data_shape": "dict",
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -5994,7 +6027,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py",
       "line": 21,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6005,7 +6038,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "inv",
       "language": "python-frappe"
     },
     {
@@ -6015,7 +6048,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py",
       "line": 8,
       "data_shape": "dict",
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6026,7 +6059,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py",
       "line": 1,
       "data_shape": null,
-      "feature": "shipment",
+      "feature": "inv",
       "language": "python-frappe"
     },
     {
@@ -6036,7 +6069,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py",
       "line": 5,
       "data_shape": null,
-      "feature": "shipment",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6047,7 +6080,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py",
       "line": 6,
       "data_shape": null,
-      "feature": "shipment",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6058,7 +6091,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py",
       "line": 9,
       "data_shape": null,
-      "feature": "shipment",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6069,7 +6102,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/helpers_local.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "inv",
       "language": "python-frappe"
     },
     {
@@ -6079,7 +6112,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/helpers_local.py",
       "line": 1,
       "data_shape": "str",
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6090,7 +6123,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "inv",
       "language": "python-frappe"
     },
     {
@@ -6100,7 +6133,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py",
       "line": 6,
       "data_shape": "dict",
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6111,7 +6144,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py",
       "line": 12,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6122,7 +6155,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "inv",
       "language": "python-frappe"
     },
     {
@@ -6132,7 +6165,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py",
       "line": 4,
       "data_shape": "dict",
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6143,7 +6176,7 @@
       "file": "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py",
       "line": 8,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "inv",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6338,13 +6371,76 @@
       "language": "python-frappe"
     },
     {
+      "id": "tests/fixtures/frappe-init-api/oms/doctype/__init__.py",
+      "type": "module",
+      "name": "tests/fixtures/frappe-init-api/oms/doctype/__init__.py",
+      "file": "tests/fixtures/frappe-init-api/oms/doctype/__init__.py",
+      "line": 1,
+      "data_shape": null,
+      "feature": "tests",
+      "language": "python-frappe"
+    },
+    {
+      "id": "tests/fixtures/frappe-init-api/oms/doctype/widget/widget.py",
+      "type": "module",
+      "name": "tests/fixtures/frappe-init-api/oms/doctype/widget/widget.py",
+      "file": "tests/fixtures/frappe-init-api/oms/doctype/widget/widget.py",
+      "line": 1,
+      "data_shape": null,
+      "feature": "widget",
+      "language": "python-frappe"
+    },
+    {
+      "id": "tests/fixtures/frappe-init-api/oms/doctype/widget/widget.py#Widget",
+      "type": "handler",
+      "name": "Widget",
+      "file": "tests/fixtures/frappe-init-api/oms/doctype/widget/widget.py",
+      "line": 5,
+      "data_shape": null,
+      "feature": "widget",
+      "provenance": "ast-exact",
+      "language": "python-frappe"
+    },
+    {
+      "id": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py",
+      "type": "module",
+      "name": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py",
+      "file": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py",
+      "line": 1,
+      "data_shape": null,
+      "feature": "tests",
+      "language": "python-frappe"
+    },
+    {
+      "id": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+      "type": "endpoint",
+      "name": "oms.services.api.create_order",
+      "file": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py",
+      "line": 5,
+      "data_shape": null,
+      "feature": "tests",
+      "provenance": "ast-exact",
+      "language": "python-frappe"
+    },
+    {
+      "id": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#process_order",
+      "type": "function",
+      "name": "process_order",
+      "file": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py",
+      "line": 9,
+      "data_shape": null,
+      "feature": "tests",
+      "provenance": "ast-exact",
+      "language": "python-frappe"
+    },
+    {
       "id": "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py",
       "type": "module",
       "name": "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py",
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "myapp",
       "language": "python-frappe"
     },
     {
@@ -6354,7 +6450,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py",
       "line": 15,
       "data_shape": "str",
-      "feature": "tests",
+      "feature": "myapp",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6365,7 +6461,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py",
       "line": 22,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "myapp",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6376,7 +6472,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/doctype/return_doc/return_doc.py",
       "line": 1,
       "data_shape": null,
-      "feature": "return_doc",
+      "feature": "myapp",
       "language": "python-frappe"
     },
     {
@@ -6386,7 +6482,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/doctype/return_doc/return_doc.py",
       "line": 5,
       "data_shape": null,
-      "feature": "return_doc",
+      "feature": "myapp",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6397,7 +6493,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/doctype/return_doc/return_doc.py",
       "line": 6,
       "data_shape": null,
-      "feature": "return_doc",
+      "feature": "myapp",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6408,7 +6504,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/__init__.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "myapp",
       "language": "python-frappe"
     },
     {
@@ -6418,7 +6514,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "myapp",
       "language": "python-frappe"
     },
     {
@@ -6428,7 +6524,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py",
       "line": 6,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "myapp",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6439,7 +6535,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py",
       "line": 11,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "myapp",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6450,7 +6546,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/utils/dynamic_caller.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "myapp",
       "language": "python-frappe"
     },
     {
@@ -6460,7 +6556,7 @@
       "file": "tests/fixtures/frappe-reexport/apps/myapp/myapp/utils/dynamic_caller.py",
       "line": 6,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "myapp",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6471,7 +6567,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "wr",
       "language": "python-frappe"
     },
     {
@@ -6481,7 +6577,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py",
       "line": 9,
       "data_shape": "dict",
-      "feature": "tests",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6492,7 +6588,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py",
       "line": 16,
       "data_shape": "str",
-      "feature": "tests",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6503,7 +6599,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py",
       "line": 1,
       "data_shape": null,
-      "feature": "delivery_order",
+      "feature": "wr",
       "language": "python-frappe"
     },
     {
@@ -6513,7 +6609,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py",
       "line": 5,
       "data_shape": null,
-      "feature": "delivery_order",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6524,7 +6620,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py",
       "line": 8,
       "data_shape": null,
-      "feature": "delivery_order",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6535,7 +6631,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py",
       "line": 11,
       "data_shape": null,
-      "feature": "delivery_order",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6546,7 +6642,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "wr",
       "language": "python-frappe"
     },
     {
@@ -6556,7 +6652,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py",
       "line": 6,
       "data_shape": "dict",
-      "feature": "tests",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6567,7 +6663,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py",
       "line": 13,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6578,7 +6674,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/helpers.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "wr",
       "language": "python-frappe"
     },
     {
@@ -6588,7 +6684,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/helpers.py",
       "line": 1,
       "data_shape": "str",
-      "feature": "tests",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6599,7 +6695,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py",
       "line": 1,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "wr",
       "language": "python-frappe"
     },
     {
@@ -6609,7 +6705,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py",
       "line": 4,
       "data_shape": "dict",
-      "feature": "tests",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6620,7 +6716,7 @@
       "file": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py",
       "line": 9,
       "data_shape": null,
-      "feature": "tests",
+      "feature": "wr",
       "provenance": "ast-exact",
       "language": "python-frappe"
     },
@@ -6684,6 +6780,17 @@
       "type": "handler",
       "name": "scheduler:daily",
       "file": "tests/fixtures/frappe-clean/hooks.py",
+      "line": 1,
+      "data_shape": null,
+      "feature": "hooks",
+      "provenance": "heuristic",
+      "language": "python-frappe"
+    },
+    {
+      "id": "tests/fixtures/frappe-init-api/hooks.py#doc_events:Widget:on_submit",
+      "type": "handler",
+      "name": "doc_events:Widget:on_submit",
+      "file": "tests/fixtures/frappe-init-api/hooks.py",
       "line": 1,
       "data_shape": null,
       "feature": "hooks",
@@ -7725,7 +7832,17 @@
     },
     {
       "from": "src/extractors/python-frappe.ts",
-      "to": "src/extractors/python-frappe.ts#dottedToFileFn",
+      "to": "src/extractors/python-frappe.ts#dottedToFileCandidates",
+      "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/extractors/python-frappe.ts#dottedToFileCandidates",
+      "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/extractors/python-frappe.ts#dottedToFileCandidates",
       "kind": "calls"
     },
     {
@@ -7746,6 +7863,11 @@
     {
       "from": "src/extractors/python-frappe.ts",
       "to": "src/extractors/python-frappe.ts#isFrappeRepo",
+      "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/extractors/python-frappe.ts#modulePathFromRel",
       "kind": "calls"
     },
     {
@@ -7840,8 +7962,23 @@
     },
     {
       "from": "src/extractors/python-frappe.ts",
-      "to": "src/util/ids.ts#httpTargetId",
+      "to": "src/util/frappe-match.ts#normaliseFrappeDotted",
       "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/util/frappe-match.ts#normaliseFrappeDotted",
+      "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/util/frappe-match.ts#normaliseFrappeDotted",
+      "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/util/frappe-match.ts",
+      "kind": "imports"
     },
     {
       "from": "src/extractors/python-frappe.ts",
@@ -7850,7 +7987,7 @@
     },
     {
       "from": "src/extractors/python-frappe.ts",
-      "to": "src/util/ids.ts#makeNodeId",
+      "to": "src/util/ids.ts#httpTargetId",
       "kind": "calls"
     },
     {
@@ -7891,6 +8028,21 @@
     {
       "from": "src/extractors/python-frappe.ts",
       "to": "src/util/ids.ts#makeNodeId",
+      "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/util/ids.ts#makeNodeId",
+      "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/util/ids.ts#makeNodeId",
+      "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/util/ids.ts#relPosix",
       "kind": "calls"
     },
     {
@@ -7931,6 +8083,11 @@
     {
       "from": "src/extractors/python-frappe.ts",
       "to": "src/util/python-ast.ts#isDocumentController",
+      "kind": "calls"
+    },
+    {
+      "from": "src/extractors/python-frappe.ts",
+      "to": "src/util/python-ast.ts#parseAppName",
       "kind": "calls"
     },
     {
@@ -9231,6 +9388,16 @@
     {
       "from": "src/util/python-ast.ts",
       "to": "src/util/python-ast.ts#stringLiteralValue",
+      "kind": "calls"
+    },
+    {
+      "from": "src/util/python-ast.ts",
+      "to": "src/util/python-ast.ts#stripPythonComments",
+      "kind": "calls"
+    },
+    {
+      "from": "src/util/python-ast.ts",
+      "to": "src/util/python-ast.ts#stripPythonComments",
       "kind": "calls"
     },
     {
@@ -13804,6 +13971,151 @@
       "kind": "tests"
     },
     {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "ext:node:path",
+      "kind": "imports"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "ext:node:url",
+      "kind": "imports"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "ext:vitest",
+      "kind": "imports"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/checks.ts#runChecks",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/checks.ts#runChecks",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/checks.ts#runChecks",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/checks.ts",
+      "kind": "imports"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/checks.ts",
+      "kind": "tests"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/features.ts#buildFeatures",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/features.ts#buildFeatures",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/features.ts",
+      "kind": "imports"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/features.ts",
+      "kind": "tests"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/flows.ts#buildFlows",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/flows.ts",
+      "kind": "imports"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/flows.ts",
+      "kind": "tests"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/scanner.ts#scan",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/scanner.ts#scan",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/scanner.ts#scan",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/scanner.ts#scan",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/scanner.ts#scan",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/scanner.ts#scan",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/scanner.ts",
+      "kind": "imports"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/scanner.ts",
+      "kind": "tests"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/util/frappe-match.ts#normaliseFrappeDotted",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/util/frappe-match.ts",
+      "kind": "imports"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/util/frappe-match.ts",
+      "kind": "tests"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/viewer/subgraph.ts#featureFlows",
+      "kind": "calls"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/viewer/subgraph.ts",
+      "kind": "imports"
+    },
+    {
+      "from": "tests/python-frappe-init-api.test.ts",
+      "to": "src/viewer/subgraph.ts",
+      "kind": "tests"
+    },
+    {
       "from": "tests/python-frappe-reexport.test.ts",
       "to": "ext:node:path",
       "kind": "imports"
@@ -16872,13 +17184,13 @@
     },
     {
       "from": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_via_frappe",
-      "to": "http:POST /api/method/inv.api.endpoint.create_order",
-      "kind": "http",
+      "to": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py#create_order",
+      "kind": "calls",
       "provenance": "ast-exact"
     },
     {
       "from": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_via_requests_post",
-      "to": "http:POST /api/method/inv.api.endpoint.create_order",
+      "to": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py#create_order",
       "kind": "http",
       "provenance": "ast-exact"
     },
@@ -16889,7 +17201,19 @@
       "provenance": "ast-exact"
     },
     {
-      "from": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py#process_order",
+      "from": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+      "to": "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py#validate_payload",
+      "kind": "calls",
+      "provenance": "ast-exact"
+    },
+    {
+      "from": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+      "to": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py#process_order",
+      "kind": "calls",
+      "provenance": "ast-exact"
+    },
+    {
+      "from": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#process_order",
       "to": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/helpers_local.py#log_event",
       "kind": "calls",
       "provenance": "ast-exact"
@@ -16907,9 +17231,39 @@
       "provenance": "ast-exact"
     },
     {
+      "from": "tests/fixtures/frappe-clean/myapp/api/widget.py#get_widget",
+      "to": "tests/fixtures/frappe-clean/myapp/utils/helpers.py#load_widget_data",
+      "kind": "calls",
+      "provenance": "ast-exact"
+    },
+    {
       "from": "tests/fixtures/frappe-clean/myapp/utils/helpers.py#load_widget_data",
       "to": "http:GET /bot/status|api.telegram.org",
       "kind": "http",
+      "provenance": "ast-exact"
+    },
+    {
+      "from": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+      "to": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#process_order",
+      "kind": "calls",
+      "provenance": "ast-exact"
+    },
+    {
+      "from": "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py#submit_return",
+      "to": "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py#process_return",
+      "kind": "calls",
+      "provenance": "ast-exact"
+    },
+    {
+      "from": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#create_delivery",
+      "to": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py#validate_delivery",
+      "kind": "calls",
+      "provenance": "ast-exact"
+    },
+    {
+      "from": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#create_delivery",
+      "to": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py#process_delivery",
+      "kind": "calls",
       "provenance": "ast-exact"
     },
     {
@@ -16932,15 +17286,15 @@
     },
     {
       "from": "tests/fixtures/frappe-bench-calls/apps/inv/hooks.py#doc_events:Shipment:on_submit",
-      "to": "inv/handler/order.py#on_shipment_submit",
+      "to": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py#on_shipment_submit",
       "kind": "calls",
-      "provenance": "heuristic"
+      "provenance": "ast-exact"
     },
     {
       "from": "tests/fixtures/frappe-bench-calls/apps/inv/hooks.py#scheduler:daily:inv.utils.helpers.run_daily_sync",
-      "to": "inv/utils/helpers.py#run_daily_sync",
+      "to": "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py#run_daily_sync",
       "kind": "calls",
-      "provenance": "heuristic"
+      "provenance": "ast-exact"
     },
     {
       "from": "tests/fixtures/frappe-broken/hooks.py#doc_events:Widget:on_submit",
@@ -16956,33 +17310,39 @@
     },
     {
       "from": "tests/fixtures/frappe-clean/hooks.py#doc_events:Widget:on_submit",
-      "to": "myapp/events/handlers.py#on_widget_submit",
+      "to": "tests/fixtures/frappe-clean/myapp/events/handlers.py#on_widget_submit",
       "kind": "calls",
-      "provenance": "heuristic"
+      "provenance": "ast-exact"
     },
     {
       "from": "tests/fixtures/frappe-clean/hooks.py#scheduler:daily:myapp.jobs.daily_job.run_daily",
-      "to": "myapp/jobs/daily_job.py#run_daily",
+      "to": "tests/fixtures/frappe-clean/myapp/jobs/daily_job.py#run_daily",
       "kind": "calls",
-      "provenance": "heuristic"
+      "provenance": "ast-exact"
+    },
+    {
+      "from": "tests/fixtures/frappe-init-api/hooks.py#doc_events:Widget:on_submit",
+      "to": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+      "kind": "calls",
+      "provenance": "ast-exact"
     },
     {
       "from": "tests/fixtures/frappe-reexport/apps/myapp/hooks.py#doc_events:Return:on_submit",
-      "to": "myapp/handlers/return_handler.py#process_return",
+      "to": "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py#process_return",
       "kind": "calls",
-      "provenance": "heuristic"
+      "provenance": "ast-exact"
     },
     {
       "from": "tests/fixtures/frappe-withrun-slice/apps/wr/hooks.py#doc_events:Delivery Order:on_submit",
-      "to": "wr/order/handler.py#on_delivery_submit",
+      "to": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py#on_delivery_submit",
       "kind": "calls",
-      "provenance": "heuristic"
+      "provenance": "ast-exact"
     },
     {
       "from": "tests/fixtures/frappe-withrun-slice/apps/wr/hooks.py#scheduler:daily:wr.utils.sync.run_delivery_sync",
-      "to": "wr/utils/sync.py#run_delivery_sync",
+      "to": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py#run_delivery_sync",
       "kind": "calls",
-      "provenance": "heuristic"
+      "provenance": "ast-exact"
     }
   ],
   "issues": [
@@ -17106,17 +17466,8 @@
     {
       "severity": "error",
       "kind": "orphaned_endpoint",
-      "node": "POST /api/method/inv.api.endpoint.create_order",
-      "feature": "tests",
-      "message": "Client calls POST /api/method/inv.api.endpoint.create_order but no route handler defines it.",
-      "provenance": "ast-exact",
-      "confidence": 0.9
-    },
-    {
-      "severity": "error",
-      "kind": "orphaned_endpoint",
       "node": "GET /sync",
-      "feature": "tests",
+      "feature": "inv",
       "message": "Client calls GET /sync but no route handler defines it.",
       "provenance": "ast-exact",
       "confidence": 0.9
@@ -17125,7 +17476,7 @@
       "severity": "error",
       "kind": "orphaned_endpoint",
       "node": "GET /sync/deliveries",
-      "feature": "tests",
+      "feature": "wr",
       "message": "Client calls GET /sync/deliveries but no route handler defines it.",
       "provenance": "ast-exact",
       "confidence": 0.9
@@ -17169,24 +17520,6 @@
     {
       "severity": "error",
       "kind": "missing_handler",
-      "node": "inv/handler/order.py#on_shipment_submit",
-      "feature": "hooks",
-      "message": "inv/handler/order.py#on_shipment_submit references handler/symbol that does not exist in the repo.",
-      "provenance": "ast-exact",
-      "confidence": 0.9
-    },
-    {
-      "severity": "error",
-      "kind": "missing_handler",
-      "node": "inv/utils/helpers.py#run_daily_sync",
-      "feature": "hooks",
-      "message": "inv/utils/helpers.py#run_daily_sync references handler/symbol that does not exist in the repo.",
-      "provenance": "ast-exact",
-      "confidence": 0.9
-    },
-    {
-      "severity": "error",
-      "kind": "missing_handler",
       "node": "myapp/events/handlers.py#missing_handler",
       "feature": "hooks",
       "message": "myapp/events/handlers.py#missing_handler references handler/symbol that does not exist in the repo.",
@@ -17199,51 +17532,6 @@
       "node": "myapp/jobs/removed_job.py#run_daily",
       "feature": "hooks",
       "message": "myapp/jobs/removed_job.py#run_daily references handler/symbol that does not exist in the repo.",
-      "provenance": "ast-exact",
-      "confidence": 0.9
-    },
-    {
-      "severity": "error",
-      "kind": "missing_handler",
-      "node": "myapp/events/handlers.py#on_widget_submit",
-      "feature": "hooks",
-      "message": "myapp/events/handlers.py#on_widget_submit references handler/symbol that does not exist in the repo.",
-      "provenance": "ast-exact",
-      "confidence": 0.9
-    },
-    {
-      "severity": "error",
-      "kind": "missing_handler",
-      "node": "myapp/jobs/daily_job.py#run_daily",
-      "feature": "hooks",
-      "message": "myapp/jobs/daily_job.py#run_daily references handler/symbol that does not exist in the repo.",
-      "provenance": "ast-exact",
-      "confidence": 0.9
-    },
-    {
-      "severity": "error",
-      "kind": "missing_handler",
-      "node": "myapp/handlers/return_handler.py#process_return",
-      "feature": "hooks",
-      "message": "myapp/handlers/return_handler.py#process_return references handler/symbol that does not exist in the repo.",
-      "provenance": "ast-exact",
-      "confidence": 0.9
-    },
-    {
-      "severity": "error",
-      "kind": "missing_handler",
-      "node": "wr/order/handler.py#on_delivery_submit",
-      "feature": "hooks",
-      "message": "wr/order/handler.py#on_delivery_submit references handler/symbol that does not exist in the repo.",
-      "provenance": "ast-exact",
-      "confidence": 0.9
-    },
-    {
-      "severity": "error",
-      "kind": "missing_handler",
-      "node": "wr/utils/sync.py#run_delivery_sync",
-      "feature": "hooks",
-      "message": "wr/utils/sync.py#run_delivery_sync references handler/symbol that does not exist in the repo.",
       "provenance": "ast-exact",
       "confidence": 0.9
     },
@@ -17268,13 +17556,6 @@
     {
       "severity": "info",
       "kind": "untested_feature",
-      "node": "delivery_order",
-      "feature": "delivery_order",
-      "message": "Static test linkage: no test references resolve into feature 'delivery_order' (not runtime coverage)."
-    },
-    {
-      "severity": "info",
-      "kind": "untested_feature",
       "node": "external",
       "feature": "external",
       "message": "Static test linkage: no test references resolve into feature 'external' (not runtime coverage)."
@@ -17289,9 +17570,16 @@
     {
       "severity": "info",
       "kind": "untested_feature",
-      "node": "return_doc",
-      "feature": "return_doc",
-      "message": "Static test linkage: no test references resolve into feature 'return_doc' (not runtime coverage)."
+      "node": "inv",
+      "feature": "inv",
+      "message": "Static test linkage: no test references resolve into feature 'inv' (not runtime coverage)."
+    },
+    {
+      "severity": "info",
+      "kind": "untested_feature",
+      "node": "myapp",
+      "feature": "myapp",
+      "message": "Static test linkage: no test references resolve into feature 'myapp' (not runtime coverage)."
     },
     {
       "severity": "info",
@@ -17299,13 +17587,6 @@
       "node": "root",
       "feature": "root",
       "message": "Static test linkage: no test references resolve into feature 'root' (not runtime coverage)."
-    },
-    {
-      "severity": "info",
-      "kind": "untested_feature",
-      "node": "shipment",
-      "feature": "shipment",
-      "message": "Static test linkage: no test references resolve into feature 'shipment' (not runtime coverage)."
     },
     {
       "severity": "info",
@@ -17320,70 +17601,16 @@
       "node": "widget",
       "feature": "widget",
       "message": "Static test linkage: no test references resolve into feature 'widget' (not runtime coverage)."
+    },
+    {
+      "severity": "info",
+      "kind": "untested_feature",
+      "node": "wr",
+      "feature": "wr",
+      "message": "Static test linkage: no test references resolve into feature 'wr' (not runtime coverage)."
     }
   ],
   "features": [
-    {
-      "id": "delivery_order",
-      "label": "Delivery Order",
-      "label_source": "heuristic",
-      "node_ids": [
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py#DeliveryOrder",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py#DeliveryOrder.validate",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py#DeliveryOrder.on_submit"
-      ],
-      "issue_count": 1,
-      "health": {
-        "score": 89,
-        "band": "green",
-        "inputs": [
-          {
-            "signal": "issue_load",
-            "available": true,
-            "weight": 0.35,
-            "penalty": 8,
-            "detail": "1 issue(s) weighted by severity, normalized by 4 node(s)"
-          },
-          {
-            "signal": "orphan_ratio",
-            "available": true,
-            "weight": 0.35,
-            "penalty": 0,
-            "detail": "Structural issues (orphan/missing/dangling) vs feature size"
-          },
-          {
-            "signal": "confidence",
-            "available": false,
-            "weight": 0.1,
-            "penalty": 0,
-            "detail": "No confidence data on issues"
-          },
-          {
-            "signal": "contract_drift",
-            "available": false,
-            "weight": 0.1,
-            "penalty": 0,
-            "detail": "No contract drift data"
-          },
-          {
-            "signal": "test_coverage",
-            "available": true,
-            "weight": 0.1,
-            "penalty": 60,
-            "detail": "No test references resolve into this feature (static)"
-          }
-        ],
-        "available_signals": [
-          "issue_load",
-          "orphan_ratio",
-          "test_coverage"
-        ]
-      },
-      "test_edge_count": 0,
-      "test_node_ids": [],
-      "tested": false
-    },
     {
       "id": "external",
       "label": "External",
@@ -17456,27 +17683,28 @@
         "tests/fixtures/frappe-broken/hooks.py#scheduler:daily:myapp.jobs.removed_job.run_daily",
         "tests/fixtures/frappe-clean/hooks.py#doc_events:Widget:on_submit",
         "tests/fixtures/frappe-clean/hooks.py#scheduler:daily:myapp.jobs.daily_job.run_daily",
+        "tests/fixtures/frappe-init-api/hooks.py#doc_events:Widget:on_submit",
         "tests/fixtures/frappe-reexport/apps/myapp/hooks.py#doc_events:Return:on_submit",
         "tests/fixtures/frappe-withrun-slice/apps/wr/hooks.py#doc_events:Delivery Order:on_submit",
         "tests/fixtures/frappe-withrun-slice/apps/wr/hooks.py#scheduler:daily:wr.utils.sync.run_delivery_sync"
       ],
-      "issue_count": 10,
+      "issue_count": 3,
       "health": {
-        "score": 37,
-        "band": "red",
+        "score": 80,
+        "band": "green",
         "inputs": [
           {
             "signal": "issue_load",
             "available": true,
             "weight": 0.35,
-            "penalty": 93,
-            "detail": "10 issue(s) weighted by severity, normalized by 9 node(s)"
+            "penalty": 21,
+            "detail": "3 issue(s) weighted by severity, normalized by 10 node(s)"
           },
           {
             "signal": "orphan_ratio",
             "available": true,
             "weight": 0.35,
-            "penalty": 50,
+            "penalty": 10,
             "detail": "Structural issues (orphan/missing/dangling) vs feature size"
           },
           {
@@ -17513,25 +17741,111 @@
       "tested": false
     },
     {
-      "id": "return_doc",
-      "label": "Return Doc",
+      "id": "inv",
+      "label": "Inv",
       "label_source": "heuristic",
       "node_ids": [
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/doctype/return_doc/return_doc.py",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/doctype/return_doc/return_doc.py#ReturnDoc",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/doctype/return_doc/return_doc.py#ReturnDoc.on_submit"
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_via_frappe",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_via_requests_post",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_via_requests_external",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_unresolvable",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py#create_order",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py#Shipment",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py#Shipment.validate",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py#Shipment.on_submit",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/helpers_local.py",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/helpers_local.py#log_event",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py#process_order",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py#on_shipment_submit",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py#validate_payload",
+        "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py#run_daily_sync"
       ],
-      "issue_count": 1,
+      "issue_count": 2,
       "health": {
-        "score": 88,
+        "score": 89,
         "band": "green",
         "inputs": [
           {
             "signal": "issue_load",
             "available": true,
             "weight": 0.35,
+            "penalty": 6,
+            "detail": "2 issue(s) weighted by severity, normalized by 19 node(s)"
+          },
+          {
+            "signal": "orphan_ratio",
+            "available": true,
+            "weight": 0.35,
+            "penalty": 3,
+            "detail": "Structural issues (orphan/missing/dangling) vs feature size"
+          },
+          {
+            "signal": "confidence",
+            "available": true,
+            "weight": 0.1,
             "penalty": 10,
-            "detail": "1 issue(s) weighted by severity, normalized by 3 node(s)"
+            "detail": "Mean issue confidence → penalty 10"
+          },
+          {
+            "signal": "contract_drift",
+            "available": false,
+            "weight": 0.1,
+            "penalty": 0,
+            "detail": "No contract drift data"
+          },
+          {
+            "signal": "test_coverage",
+            "available": true,
+            "weight": 0.1,
+            "penalty": 60,
+            "detail": "No test references resolve into this feature (static)"
+          }
+        ],
+        "available_signals": [
+          "issue_load",
+          "orphan_ratio",
+          "confidence",
+          "test_coverage"
+        ]
+      },
+      "test_edge_count": 0,
+      "test_node_ids": [],
+      "tested": false
+    },
+    {
+      "id": "myapp",
+      "label": "Myapp",
+      "label_source": "heuristic",
+      "node_ids": [
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py#submit_return",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py#list_returns",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/doctype/return_doc/return_doc.py",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/doctype/return_doc/return_doc.py#ReturnDoc",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/doctype/return_doc/return_doc.py#ReturnDoc.on_submit",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/__init__.py",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py#process_return",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py#_internal_helper",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/utils/dynamic_caller.py",
+        "tests/fixtures/frappe-reexport/apps/myapp/myapp/utils/dynamic_caller.py#do_dynamic_stuff"
+      ],
+      "issue_count": 1,
+      "health": {
+        "score": 91,
+        "band": "green",
+        "inputs": [
+          {
+            "signal": "issue_load",
+            "available": true,
+            "weight": 0.35,
+            "penalty": 3,
+            "detail": "1 issue(s) weighted by severity, normalized by 12 node(s)"
           },
           {
             "signal": "orphan_ratio",
@@ -17590,67 +17904,6 @@
             "weight": 0.35,
             "penalty": 30,
             "detail": "1 issue(s) weighted by severity, normalized by 1 node(s)"
-          },
-          {
-            "signal": "orphan_ratio",
-            "available": true,
-            "weight": 0.35,
-            "penalty": 0,
-            "detail": "Structural issues (orphan/missing/dangling) vs feature size"
-          },
-          {
-            "signal": "confidence",
-            "available": false,
-            "weight": 0.1,
-            "penalty": 0,
-            "detail": "No confidence data on issues"
-          },
-          {
-            "signal": "contract_drift",
-            "available": false,
-            "weight": 0.1,
-            "penalty": 0,
-            "detail": "No contract drift data"
-          },
-          {
-            "signal": "test_coverage",
-            "available": true,
-            "weight": 0.1,
-            "penalty": 60,
-            "detail": "No test references resolve into this feature (static)"
-          }
-        ],
-        "available_signals": [
-          "issue_load",
-          "orphan_ratio",
-          "test_coverage"
-        ]
-      },
-      "test_edge_count": 0,
-      "test_node_ids": [],
-      "tested": false
-    },
-    {
-      "id": "shipment",
-      "label": "Shipment",
-      "label_source": "heuristic",
-      "node_ids": [
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py#Shipment",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py#Shipment.validate",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/doctype/shipment/shipment.py#Shipment.on_submit"
-      ],
-      "issue_count": 1,
-      "health": {
-        "score": 89,
-        "band": "green",
-        "inputs": [
-          {
-            "signal": "issue_load",
-            "available": true,
-            "weight": 0.35,
-            "penalty": 8,
-            "detail": "1 issue(s) weighted by severity, normalized by 4 node(s)"
           },
           {
             "signal": "orphan_ratio",
@@ -17784,7 +18037,7 @@
         "src/extractors/python-frappe.ts#appModulePath",
         "src/extractors/python-frappe.ts#buildReExportMap",
         "src/extractors/python-frappe.ts#collectPyFiles",
-        "src/extractors/python-frappe.ts#dottedToFileFn",
+        "src/extractors/python-frappe.ts#dottedToFileCandidates",
         "src/extractors/python-frappe.ts#emitCallSiteEdges",
         "src/extractors/python-frappe.ts#extractBodyEdgesForFile",
         "src/extractors/python-frappe.ts#featureFor",
@@ -17931,6 +18184,7 @@
         "src/util/python-ast.ts#hasWhitelistDecorator",
         "src/util/python-ast.ts#isControllerHook",
         "src/util/python-ast.ts#isDocumentController",
+        "src/util/python-ast.ts#parseAppName",
         "src/util/python-ast.ts#parseClassNode",
         "src/util/python-ast.ts#parseDecoratedDefinition",
         "src/util/python-ast.ts#parseFunctionNode",
@@ -17939,6 +18193,7 @@
         "src/util/python-ast.ts#parsePythonModule",
         "src/util/python-ast.ts#resolveRelativeImport",
         "src/util/python-ast.ts#stringLiteralValue",
+        "src/util/python-ast.ts#stripPythonComments",
         "src/util/python-ast.ts#visitCallSites",
         "src/view.ts",
         "src/view.ts#buildContractDriftPanel",
@@ -18031,7 +18286,7 @@
             "available": true,
             "weight": 0.35,
             "penalty": 1,
-            "detail": "2 issue(s) weighted by severity, normalized by 324 node(s)"
+            "detail": "2 issue(s) weighted by severity, normalized by 326 node(s)"
           },
           {
             "signal": "orphan_ratio",
@@ -18069,7 +18324,7 @@
           "test_coverage"
         ]
       },
-      "test_edge_count": 119,
+      "test_edge_count": 125,
       "test_node_ids": [
         "tests/ai.test.ts",
         "tests/benchmark.test.ts",
@@ -18092,6 +18347,7 @@
         "tests/migrate.test.ts",
         "tests/python-frappe-bench-calls.test.ts",
         "tests/python-frappe-http-resolve.test.ts",
+        "tests/python-frappe-init-api.test.ts",
         "tests/python-frappe-reexport.test.ts",
         "tests/reconcile.test.ts",
         "tests/scaffold.test.ts",
@@ -18292,6 +18548,7 @@
         "tests/publish.test.ts",
         "tests/python-frappe-bench-calls.test.ts",
         "tests/python-frappe-http-resolve.test.ts",
+        "tests/python-frappe-init-api.test.ts",
         "tests/python-frappe-reexport.test.ts",
         "tests/reconcile.test.ts",
         "tests/reconcile.test.ts#readGraph",
@@ -18322,21 +18579,6 @@
         "tests/watch-viewer.test.ts#writeFile",
         "tests/watch.test.ts",
         "tests/watch.test.ts#writeFile",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_via_frappe",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_via_requests_post",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_via_requests_external",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_unresolvable",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py#create_order",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/helpers_local.py",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/helpers_local.py#log_event",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py#process_order",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py#on_shipment_submit",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py#validate_payload",
-        "tests/fixtures/frappe-bench-calls/apps/inv/inv/utils/helpers.py#run_daily_sync",
         "tests/fixtures/frappe-broken/myapp/api/widget.py",
         "tests/fixtures/frappe-broken/myapp/api/widget.py#get_widget",
         "tests/fixtures/frappe-broken/myapp/events/handlers.py",
@@ -18349,28 +18591,12 @@
         "tests/fixtures/frappe-clean/myapp/jobs/daily_job.py#run_daily",
         "tests/fixtures/frappe-clean/myapp/utils/helpers.py",
         "tests/fixtures/frappe-clean/myapp/utils/helpers.py#load_widget_data",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py#submit_return",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py#list_returns",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/__init__.py",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py#process_return",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py#_internal_helper",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/utils/dynamic_caller.py",
-        "tests/fixtures/frappe-reexport/apps/myapp/myapp/utils/dynamic_caller.py#do_dynamic_stuff",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#create_delivery",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#fetch_external_status",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py#process_delivery",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py#on_delivery_submit",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/helpers.py",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/helpers.py#log_delivery_event",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py#validate_delivery",
-        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py#run_delivery_sync"
+        "tests/fixtures/frappe-init-api/oms/doctype/__init__.py",
+        "tests/fixtures/frappe-init-api/oms/services/api/__init__.py",
+        "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+        "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#process_order"
       ],
-      "issue_count": 18,
+      "issue_count": 15,
       "health": {
         "score": 95,
         "band": "green",
@@ -18380,13 +18606,13 @@
             "available": true,
             "weight": 0.35,
             "penalty": 6,
-            "detail": "18 issue(s) weighted by severity, normalized by 257 node(s)"
+            "detail": "15 issue(s) weighted by severity, normalized by 227 node(s)"
           },
           {
             "signal": "orphan_ratio",
             "available": true,
             "weight": 0.35,
-            "penalty": 4,
+            "penalty": 3,
             "detail": "Structural issues (orphan/missing/dangling) vs feature size"
           },
           {
@@ -18495,19 +18721,21 @@
         "tests/fixtures/frappe-broken/myapp/myapp/doctype/widget/widget.py#Widget.validate",
         "tests/fixtures/frappe-clean/myapp/myapp/doctype/widget/widget.py",
         "tests/fixtures/frappe-clean/myapp/myapp/doctype/widget/widget.py#Widget",
-        "tests/fixtures/frappe-clean/myapp/myapp/doctype/widget/widget.py#Widget.validate"
+        "tests/fixtures/frappe-clean/myapp/myapp/doctype/widget/widget.py#Widget.validate",
+        "tests/fixtures/frappe-init-api/oms/doctype/widget/widget.py",
+        "tests/fixtures/frappe-init-api/oms/doctype/widget/widget.py#Widget"
       ],
       "issue_count": 1,
       "health": {
-        "score": 90,
+        "score": 91,
         "band": "green",
         "inputs": [
           {
             "signal": "issue_load",
             "available": true,
             "weight": 0.35,
-            "penalty": 5,
-            "detail": "1 issue(s) weighted by severity, normalized by 6 node(s)"
+            "penalty": 4,
+            "detail": "1 issue(s) weighted by severity, normalized by 8 node(s)"
           },
           {
             "signal": "orphan_ratio",
@@ -18541,6 +18769,79 @@
         "available_signals": [
           "issue_load",
           "orphan_ratio",
+          "test_coverage"
+        ]
+      },
+      "test_edge_count": 0,
+      "test_node_ids": [],
+      "tested": false
+    },
+    {
+      "id": "wr",
+      "label": "Wr",
+      "label_source": "heuristic",
+      "node_ids": [
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#create_delivery",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#fetch_external_status",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py#DeliveryOrder",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py#DeliveryOrder.validate",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/doctype/delivery_order/delivery_order.py#DeliveryOrder.on_submit",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py#process_delivery",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py#on_delivery_submit",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/helpers.py",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/helpers.py#log_delivery_event",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py#validate_delivery",
+        "tests/fixtures/frappe-withrun-slice/apps/wr/wr/utils/sync.py#run_delivery_sync"
+      ],
+      "issue_count": 2,
+      "health": {
+        "score": 88,
+        "band": "green",
+        "inputs": [
+          {
+            "signal": "issue_load",
+            "available": true,
+            "weight": 0.35,
+            "penalty": 8,
+            "detail": "2 issue(s) weighted by severity, normalized by 15 node(s)"
+          },
+          {
+            "signal": "orphan_ratio",
+            "available": true,
+            "weight": 0.35,
+            "penalty": 3,
+            "detail": "Structural issues (orphan/missing/dangling) vs feature size"
+          },
+          {
+            "signal": "confidence",
+            "available": true,
+            "weight": 0.1,
+            "penalty": 10,
+            "detail": "Mean issue confidence → penalty 10"
+          },
+          {
+            "signal": "contract_drift",
+            "available": false,
+            "weight": 0.1,
+            "penalty": 0,
+            "detail": "No contract drift data"
+          },
+          {
+            "signal": "test_coverage",
+            "available": true,
+            "weight": 0.1,
+            "penalty": 60,
+            "detail": "No test references resolve into this feature (static)"
+          }
+        ],
+        "available_signals": [
+          "issue_load",
+          "orphan_ratio",
+          "confidence",
           "test_coverage"
         ]
       },
@@ -18725,10 +19026,40 @@
           "edge": null
         },
         {
-          "node": "http:POST /api/method/inv.api.endpoint.create_order",
+          "node": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py#create_order",
           "edge": {
             "from": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/caller.py#call_via_frappe",
-            "to": "http:POST /api/method/inv.api.endpoint.create_order",
+            "to": "tests/fixtures/frappe-bench-calls/apps/inv/inv/api/endpoint.py#create_order",
+            "kind": "calls",
+            "provenance": "ast-exact"
+          }
+        }
+      ],
+      "terminal": "handler",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "flow:tests/fixtures/frappe-clean/myapp/api/widget.py#get_widget",
+      "entry": "tests/fixtures/frappe-clean/myapp/api/widget.py#get_widget",
+      "steps": [
+        {
+          "node": "tests/fixtures/frappe-clean/myapp/api/widget.py#get_widget",
+          "edge": null
+        },
+        {
+          "node": "tests/fixtures/frappe-clean/myapp/utils/helpers.py#load_widget_data",
+          "edge": {
+            "from": "tests/fixtures/frappe-clean/myapp/api/widget.py#get_widget",
+            "to": "tests/fixtures/frappe-clean/myapp/utils/helpers.py#load_widget_data",
+            "kind": "calls",
+            "provenance": "ast-exact"
+          }
+        },
+        {
+          "node": "http:GET /bot/status|api.telegram.org",
+          "edge": {
+            "from": "tests/fixtures/frappe-clean/myapp/utils/helpers.py#load_widget_data",
+            "to": "http:GET /bot/status|api.telegram.org",
             "kind": "http",
             "provenance": "ast-exact"
           }
@@ -18736,6 +19067,78 @@
       ],
       "terminal": "unresolved",
       "confidence": "candidate"
+    },
+    {
+      "id": "flow:tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+      "entry": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+      "steps": [
+        {
+          "node": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+          "edge": null
+        },
+        {
+          "node": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py#process_order",
+          "edge": {
+            "from": "tests/fixtures/frappe-init-api/oms/services/api/__init__.py#create_order",
+            "to": "tests/fixtures/frappe-bench-calls/apps/inv/inv/handler/order.py#process_order",
+            "kind": "calls",
+            "provenance": "ast-exact"
+          }
+        }
+      ],
+      "terminal": "handler",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "flow:tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py#submit_return",
+      "entry": "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py#submit_return",
+      "steps": [
+        {
+          "node": "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py#submit_return",
+          "edge": null
+        },
+        {
+          "node": "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py#process_return",
+          "edge": {
+            "from": "tests/fixtures/frappe-reexport/apps/myapp/myapp/api/endpoint.py#submit_return",
+            "to": "tests/fixtures/frappe-reexport/apps/myapp/myapp/handlers/return_handler.py#process_return",
+            "kind": "calls",
+            "provenance": "ast-exact"
+          }
+        }
+      ],
+      "terminal": "handler",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "flow:tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#create_delivery",
+      "entry": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#create_delivery",
+      "steps": [
+        {
+          "node": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#create_delivery",
+          "edge": null
+        },
+        {
+          "node": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py#process_delivery",
+          "edge": {
+            "from": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/api/delivery.py#create_delivery",
+            "to": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py#process_delivery",
+            "kind": "calls",
+            "provenance": "ast-exact"
+          }
+        },
+        {
+          "node": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/helpers.py#log_delivery_event",
+          "edge": {
+            "from": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/handler.py#process_delivery",
+            "to": "tests/fixtures/frappe-withrun-slice/apps/wr/wr/order/helpers.py#log_delivery_event",
+            "kind": "calls",
+            "provenance": "ast-exact"
+          }
+        }
+      ],
+      "terminal": "handler",
+      "confidence": "confirmed"
     },
     {
       "id": "flow:tests/fixtures/proxy-local-override/components/SearchWidget.tsx#SearchWidget",

@@ -400,6 +400,23 @@ export function extractCallsInBody(
   return out;
 }
 
+/** Read Frappe `app_name = "..."` from hooks.py when present. */
+export function parseAppName(source: string): string | null {
+  const m = stripPythonComments(source).match(/app_name\s*=\s*["']([^"']+)["']/);
+  return m?.[1] ?? null;
+}
+
+/** Strip `#` comments so hooks assignments in commented blocks are ignored. */
+function stripPythonComments(source: string): string {
+  return source
+    .split("\n")
+    .map((line) => {
+      const idx = line.indexOf("#");
+      return idx === -1 ? line : line.slice(0, idx);
+    })
+    .join("\n");
+}
+
 /** Parse doc_events / scheduler_events handler paths from hooks.py content. */
 export function parseHooksAssignments(source: string): {
   docEvents: Array<{ doctype: string; event: string; handler: string }>;
@@ -408,7 +425,9 @@ export function parseHooksAssignments(source: string): {
   const docEvents: Array<{ doctype: string; event: string; handler: string }> = [];
   const schedulerJobs: Array<{ schedule: string; handler: string }> = [];
 
-  const docBlock = source.match(/doc_events\s*=\s*\{([\s\S]*?)\n\}/);
+  const stripped = stripPythonComments(source);
+
+  const docBlock = stripped.match(/doc_events\s*=\s*\{([\s\S]*?)\n\}/);
   if (docBlock) {
     const inner = docBlock[1] ?? "";
     const doctypeRe = /["']([^"']+)["']\s*:\s*\{([^}]*)\}/g;
@@ -424,7 +443,7 @@ export function parseHooksAssignments(source: string): {
     }
   }
 
-  const schedBlock = source.match(/scheduler_events\s*=\s*\{([\s\S]*?)\n\}/);
+  const schedBlock = stripped.match(/scheduler_events\s*=\s*\{([\s\S]*?)\n\}/);
   if (schedBlock) {
     const inner = schedBlock[1] ?? "";
     const schedRe = /["']([^"']+)["']\s*:\s*\[([\s\S]*?)\]/g;

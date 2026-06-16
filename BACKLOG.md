@@ -3,6 +3,17 @@
 Tracked findings from AI review (CodeRabbit + Greptile) on PR #12. Prioritized; each item is a future PR.
 Source bot noted in `[ ]`. `file:line` is the anchor at review time.
 
+## Frappe dogfood — oms_integration scan (2026-06-15)
+
+Scanned a real Frappe app (`oms_integration`, 470 nodes / 48 endpoints / 247 functions / 32 flows). Three Python/Frappe-extractor gaps surfaced:
+
+- [x] **Package `__init__.py` dotted-path not matched** — hooks/whitelist reference `oms_integration.services.api.create_order`, but the symbol resolves as `oms_integration.services.api.__init__.create_order`. The resolver treats `services.api` as `api.py` and doesn't equate it with the package `__init__.py`, so every whitelisted entry point (`create_order`, `create_and_update_item`, `cancel_order`, `create_inward`, `return_order`, …) is wrongly flagged `[ERROR] missing_handler` (17 false errors). Fix: when resolving a dotted module path, treat `pkg/__init__.py` as `pkg` (strip trailing `.__init__`) on both the reference and the declaration side. [Frappe dogfood]
+  > Fixed: `normaliseFrappeDotted()` strips all `.__init__` segments; package `__init__.py` functions register under Frappe import paths; `resolveHandler()` tries `__init__.py` candidates; hooks parser ignores `#` comments (was matching commented blocks + mis-parsing `url_handlers` as `scheduler_events`). oms_integration scan: missing_handler 17 → 0.
+- [x] **Frappe feature `name` resolves to `None`** — all 24 features from the Frappe scan have `name: null` (health/score fine). The feature-naming heuristic only fires for JS/TS module shapes; add a Frappe fallback (doctype dir / module label). [Frappe dogfood]
+  > Fixed: `featureFor()` now handles bench `apps/<app>/`, duplicate `<app>/<app>/module/` layout, and skips `doctype/__init__.py` package markers; `app_name` from hooks.py drives `appModulePath()` for correct module-relative grouping. No more `__init__.py` feature id with blank label.
+- [x] **Traced flows not attached to features** — 32 flows traced globally but every feature reports `flows: 0`; the flow→feature join misses for Frappe nodes (likely the same `__init__` path-normalization gap). Re-check after the dotted-path fix. [Frappe dogfood]
+  > Fixed as fallout of path + feature grouping fixes: oms_integration scan now has 5 features with attached flows (was 3; many features had mis-grouped nodes). Global flow count unchanged at 32 confirmed.
+
 ## P1 — Major
 
 - [x] **XSS in shareable artifact** — `src/commands/share.ts:259` — `safePath` escape does not handle `</script>` sequences or newline/CR; a crafted path/value can break out of the embedded `<script>` in the self-contained graph HTML. [Greptile P2]

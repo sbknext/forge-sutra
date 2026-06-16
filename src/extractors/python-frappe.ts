@@ -15,10 +15,12 @@ import {
   isControllerHook,
   parseHooksAssignments,
   parseModuleImports,
+  parseAppName,
   extractCallsInBody,
   type PyCallSite,
   type PyImportMap,
 } from "../util/python-ast.js";
+import { normaliseFrappeDotted } from "../util/frappe-match.js";
 import Parser from "tree-sitter";
 import Python from "tree-sitter-python";
 
@@ -42,10 +44,31 @@ function pyNode(base: Omit<SutraNode, "language">): SutraNode {
 function featureFor(rel: string): string {
   const parts = rel.split("/");
   if (parts.length <= 1) return "root";
+
+  // Bench layout: apps/<appname>/... → group by app folder name
+  const appsIdx = parts.indexOf("apps");
+  if (appsIdx >= 0 && parts.length > appsIdx + 1) {
+    return parts[appsIdx + 1]!;
+  }
+
   const doctypeIdx = parts.indexOf("doctype");
   if (doctypeIdx >= 0 && parts.length > doctypeIdx + 1) {
-    return parts[doctypeIdx + 1] ?? "doctype";
+    const name = parts[doctypeIdx + 1]!;
+    // Skip package markers like doctype/__init__.py
+    if (name !== "__init__.py" && !name.endsWith(".py")) {
+      return name;
+    }
   }
+
+  // Standard Frappe app package: <app>/<app>/module/... → module segment
+  if (parts.length >= 3 && parts[0] === parts[1]) {
+    const seg = parts[2] ?? parts[0]!;
+    if (seg === "__init__.py" || seg.endsWith(".py")) {
+      return parts[0]!;
+    }
+    return seg;
+  }
+
   return parts[0] ?? "root";
 }
 
@@ -94,29 +117,54 @@ function modulePathFromRel(rel: string): string {
 
 /**
  * Derive the app-root module path by stripping the bench `apps/<appname>/`
- * prefix when present.
- *
- * Examples:
- *   `apps/inv/inv/api/widget.py` → `inv.api.widget`
- *   `myapp/api/widget.py`        → `myapp.api.widget`  (unchanged — no bench prefix)
- *
- * This is the path that Frappe apps use in their imports:
- *   `from inv.api.widget import fn`
+ * prefix when present, or resolving relative to the enclosing hooks.py scope.
  */
-function appModulePath(rel: string): string {
+function appModulePath(
+  rel: string,
+  hooksScopes: Array<{ hooksDir: string; appName: string }>,
+): string {
   const full = modulePathFromRel(rel);
-  // Bench layout: apps.<appname>.<rest>  →  strip `apps.<appname>.`
   const benchMatch = full.match(/^apps\.[^.]+\.(.+)$/);
   if (benchMatch) return benchMatch[1]!;
-  return full;
+
+  let best: { hooksDir: string; appName: string } | null = null;
+  for (const scope of hooksScopes) {
+    if (scope.hooksDir === ".") {
+      if (!best || best.hooksDir === ".") best = scope;
+      continue;
+    }
+    const prefix = `${scope.hooksDir}/`;
+    if (rel.startsWith(prefix) || rel === scope.hooksDir) {
+      if (!best || scope.hooksDir.length > best.hooksDir.length) best = scope;
+    }
+  }
+
+  if (!best) return full;
+
+  const tail =
+    best.hooksDir === "."
+      ? rel
+      : rel.startsWith(`${best.hooksDir}/`)
+        ? rel.slice(best.hooksDir.length + 1)
+        : rel;
+  let suffix = tail;
+  if (suffix.startsWith(`${best.appName}/`)) {
+    suffix = suffix.slice(best.appName.length + 1);
+  }
+  const suffixMod = modulePathFromRel(suffix);
+  return `${best.appName}.${suffixMod}`;
 }
 
-/** `myapp.events.handlers.on_submit` → { rel: myapp/events/handlers.py, fn: on_submit } */
-function dottedToFileFn(dotted: string): { rel: string; fn: string } {
-  const parts = dotted.split(".");
+/** `myapp.events.handlers.on_submit` → candidate file paths for handler resolution. */
+function dottedToFileCandidates(dotted: string): Array<{ rel: string; fn: string }> {
+  const norm = normaliseFrappeDotted(dotted);
+  const parts = norm.split(".");
   const fn = parts.pop() ?? dotted;
-  const rel = `${parts.join("/")}.py`;
-  return { rel, fn };
+  const dir = parts.join("/");
+  return [
+    { rel: `${dir}/__init__.py`, fn },
+    { rel: `${dir}.py`, fn },
+  ];
 }
 
 function qualifiedSymbol(modulePath: string, name: string, className?: string): string {
@@ -371,6 +419,22 @@ export class PythonFrappeExtractor implements Extractor {
      */
     const initFileBuf: Array<{ appModPath: string; source: string }> = [];
 
+    const hooksScopes: Array<{ hooksDir: string; appName: string }> = [];
+    for (const absPath of pyFiles) {
+      if (path.basename(absPath) !== "hooks.py") continue;
+      const rel = relPosix(absRoot, absPath);
+      let source: string;
+      try {
+        source = fs.readFileSync(absPath, "utf8");
+      } catch {
+        continue;
+      }
+      const appName = parseAppName(source);
+      if (!appName) continue;
+      const hooksDir = path.posix.dirname(rel);
+      hooksScopes.push({ hooksDir: hooksDir === "" ? "." : hooksDir, appName });
+    }
+
     for (const absPath of pyFiles) {
       const rel = relPosix(absRoot, absPath);
       if (rel.endsWith("hooks.py")) continue;
@@ -385,16 +449,16 @@ export class PythonFrappeExtractor implements Extractor {
       const modPath = modulePathFromRel(rel);
       // App-root module path: strips `apps/<appname>/` prefix for bench layouts
       // so resolver keys match how Frappe imports are written (`from inv.api.x import fn`)
-      const appModPath = appModulePath(rel);
+      const appModPath = appModulePath(rel, hooksScopes);
       const feat = featureFor(rel);
-
-      // Collect __init__.py files to build the re-export map after pass 1.
-      // appModPath for __init__.py includes trailing `.__init__` — strip it to
-      // get the package path (e.g. `myapp.handlers.__init__` → `myapp.handlers`).
-      if (path.basename(absPath) === "__init__.py") {
-        const pkgModPath = appModPath.endsWith(".__init__")
+      const isInitFile = path.basename(absPath) === "__init__.py";
+      const pkgModPath =
+        isInitFile && appModPath.endsWith(".__init__")
           ? appModPath.slice(0, -".__init__".length)
           : appModPath;
+
+      // Collect __init__.py files to build the re-export map after pass 1.
+      if (isInitFile) {
         initFileBuf.push({ appModPath: pkgModPath, source });
       }
 
@@ -416,12 +480,16 @@ export class PythonFrappeExtractor implements Extractor {
       for (const fn of ast.functions) {
         const sym = qualifiedSymbol(modPath, fn.name);
         const nodeId = makeNodeId(rel, sym);
-        // Key by full repo-relative path (stable across layouts)
-        const dotted = `${modPath}.${fn.name}`;
-        fnByDotted.set(dotted, nodeId);
+        // Frappe import path: package __init__.py registers under pkg path, not pkg.__init__
+        const frappeDotted = isInitFile ? `${pkgModPath}.${fn.name}` : `${modPath}.${fn.name}`;
+        fnByDotted.set(frappeDotted, nodeId);
+        fnByDotted.set(`${modPath}.${fn.name}`, nodeId);
         // Also key by app-root path (matches bench imports like `from inv.api.x import fn`)
         if (appModPath !== modPath) {
           fnByDotted.set(`${appModPath}.${fn.name}`, nodeId);
+          if (isInitFile) {
+            fnByDotted.set(`${pkgModPath}.${fn.name}`, nodeId);
+          }
         }
         nodeIdBySymbol.set(qualifiedSymbol(modPath, fn.name), nodeId);
 
@@ -430,7 +498,7 @@ export class PythonFrappeExtractor implements Extractor {
             pyNode({
               id: nodeId,
               type: "endpoint",
-              name: dotted,
+              name: frappeDotted,
               file: rel,
               line: fn.line,
               data_shape: fn.firstParamType,
@@ -516,7 +584,7 @@ export class PythonFrappeExtractor implements Extractor {
         continue;
       }
       const modPath = modulePathFromRel(rel);
-      const appModPath = appModulePath(rel);
+      const appModPath = appModulePath(rel, hooksScopes);
       extractBodyEdgesForFile(
         absPath,
         source,
@@ -531,13 +599,21 @@ export class PythonFrappeExtractor implements Extractor {
     }
 
     const resolveHandler = (dotted: string): string => {
-      const exact = fnByDotted.get(dotted);
+      const normalized = normaliseFrappeDotted(dotted);
+      const exact = fnByDotted.get(dotted) ?? fnByDotted.get(normalized);
       if (exact) return exact;
-      const { rel, fn } = dottedToFileFn(dotted);
-      const candidate = makeNodeId(rel, fn);
-      if (nodes.some((n) => n.id === candidate)) return candidate;
-      return candidate;
+
+      for (const { rel, fn } of dottedToFileCandidates(normalized)) {
+        const candidate = makeNodeId(rel, fn);
+        if (nodes.some((n) => n.id === candidate)) return candidate;
+      }
+
+      const fallback = dottedToFileCandidates(normalized)[1] ?? dottedToFileCandidates(normalized)[0]!;
+      return makeNodeId(fallback.rel, fallback.fn);
     };
+
+    const handlerResolved = (dotted: string): boolean =>
+      fnByDotted.has(dotted) || fnByDotted.has(normaliseFrappeDotted(dotted));
 
     const hooksFiles = pyFiles.filter((f) => path.basename(f) === "hooks.py");
     for (const hooksPath of hooksFiles) {
@@ -569,7 +645,7 @@ export class PythonFrappeExtractor implements Extractor {
           from: eventId,
           to: targetId,
           kind: "calls",
-          provenance: fnByDotted.has(ev.handler) ? "ast-exact" : "heuristic",
+          provenance: handlerResolved(ev.handler) ? "ast-exact" : "heuristic",
         });
       }
 
@@ -592,7 +668,7 @@ export class PythonFrappeExtractor implements Extractor {
           from: schedId,
           to: targetId,
           kind: "calls",
-          provenance: fnByDotted.has(job.handler) ? "ast-exact" : "heuristic",
+          provenance: handlerResolved(job.handler) ? "ast-exact" : "heuristic",
         });
       }
     }

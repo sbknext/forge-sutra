@@ -1,3 +1,5 @@
+app_name = "myapp"
+
 doc_events = {
     "Widget": {
         "on_submit": "myapp.events.handlers.missing_handler"

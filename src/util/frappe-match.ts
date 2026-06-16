@@ -6,9 +6,13 @@
 /** Frappe module paths may include `__init__` segments. */
 const DOTTED = /^[a-z_][a-z0-9_]*(?:\.[a-z_][a-z0-9_]*)+$/i;
 
-/** Normalise scanned module paths (api.__init__ → api) for Postman/OFS aliases. */
+/**
+ * Normalise scanned module paths for Frappe import aliases.
+ * Treats package `__init__.py` as its parent module:
+ *   `app.services.api.__init__.create_order` → `app.services.api.create_order`
+ */
 export function normaliseFrappeDotted(name: string): string {
-  return name.replace(/\.api\.__init__\./gi, ".api.");
+  return name.replace(/\.__init__(?=\.|$)/gi, "");
 }
 
 /** Extract dotted Frappe method candidates embedded in an HTTP path. */
